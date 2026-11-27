@@ -26,6 +26,7 @@ strip = true
 # `make deb` / `cargo deb`. Runtime library dependencies are resolved from
 # the binary by dpkg-shlibdeps ($auto).
 [package.metadata.deb]
+maintainer = "mhasant19 <muhibalhasan1@gmail.com>"
 section = "text"
 priority = "optional"
 depends = "$auto"
