@@ -1,5 +1,11 @@
 # markrust: plan
 
+> **Status (2026-11-27):** milestones 2–6 and the deb part of 7 are done; see [architecture.md](architecture.md) for what was built. Changes from this plan:
+> - The preview reports completion through the promise returned by `markrust.update` (`call_async_javascript_function`) instead of a script message handler.
+> - There is no narrow-window breakpoint and no shortcuts window yet; the shortcuts are in tooltips and the README.
+> - The deb has no post-install script, because dpkg triggers already refresh the desktop and icon caches.
+> - Still open: rpm and AppImage packaging, and the AppImage spike.
+
 A native GNOME Markdown viewer and editor written in Rust with **gtk4-rs + libadwaita + WebKitGTK 6**.
 Files open rendered in view mode. A button or Ctrl+E switches to edit mode, which shows the source next to a live preview. It renders Mermaid diagrams and math, and exports clean PDFs (A4 by default, other page sizes available). It ships as .deb, .rpm, AppImage, or a manual build, and registers itself as the default Markdown app as well as an "Open With" entry.
 
