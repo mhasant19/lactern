@@ -1,0 +1,146 @@
+/*
+ * Reading typography for the preview, following GNOME/Adwaita colours and
+ * fonts so the WebView blends into the libadwaita window around it.
+ * Colours are tokens on :root; html.dark (toggled from Rust via
+ * markrust.setTheme) swaps them for Adwaita's dark palette.
+ */
+
+:root {
+  --fg: rgb(0 0 6 / 80%);
+  --bg: #ffffff;
+  --muted: rgb(0 0 6 / 55%);
+  --border: rgb(0 0 6 / 15%);
+  --code-bg: rgb(0 0 6 / 5%);
+  --link: #1c71d8;
+  --quote-bar: rgb(0 0 6 / 20%);
+
+  --font-body: "Adwaita Sans", Cantarell, "Noto Sans", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif;
+  --font-mono: "Adwaita Mono", "Noto Sans Mono", "Noto Sans Mono CJK SC", monospace;
+
+  --radius: 6px;
+  --space: 1rem;
+  color-scheme: light;
+}
+
+:root.dark {
+  --fg: #ffffff;
+  --bg: #1e1e1e;
+  --muted: rgb(255 255 255 / 55%);
+  --border: rgb(255 255 255 / 15%);
+  --code-bg: rgb(255 255 255 / 7%);
+  --link: #78aeed;
+  --quote-bar: rgb(255 255 255 / 25%);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+}
+
+#doc {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 2.5rem 4rem;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
+  margin: 1.6em 0 0.6em;
+}
+
+h1, h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+/* comrak inserts an empty anchor in each heading; it only carries the id. */
+a.anchor {
+  display: none;
+}
+
+a {
+  color: var(--link);
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+code, pre, kbd {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+:not(pre) > code {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+pre {
+  background: var(--code-bg);
+  border-radius: var(--radius);
+  padding: var(--space);
+  overflow-x: auto;
+  line-height: 1.45;
+}
+
+blockquote {
+  margin: var(--space) 0;
+  padding: 0 var(--space);
+  color: var(--muted);
+  border-left: 4px solid var(--quote-bar);
+}
+
+table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+
+th, td {
+  border: 1px solid var(--border);
+  padding: 0.4em 0.8em;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+/* Task lists: hide the bullet when the item starts with a checkbox. */
+li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+
+li > input[type="checkbox"] {
+  margin: 0 0.4em 0 -1.4em;
+}
+
+.mermaid {
+  display: flex;
+  justify-content: center;
+  margin: var(--space) 0;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.footnotes {
+  font-size: 0.9em;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 3em;
+}

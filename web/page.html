@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  Preview shell. Loaded once per window from markrust://app/page.html; the
+  document body is swapped in by page.js (markrust.update) on every render.
+
+  <base> points at the open document's directory (served by the Rust scheme
+  handler as markrust://doc/), so relative image paths in the Markdown resolve
+  next to the .md file. App assets therefore use absolute markrust://app/ URLs.
+
+  The CSP allows scripts only from the bundled assets: even if sanitizing
+  missed something, inline or remote script cannot run. Inline styles are
+  allowed because KaTeX and Mermaid both emit them.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src markrust://app; style-src markrust://app 'unsafe-inline'; font-src markrust://app; img-src markrust://doc markrust://app data: https:"
+    />
+    <base href="markrust://doc/" />
+    <link rel="stylesheet" href="markrust://app/vendor/katex/katex.min.css" />
+    <link rel="stylesheet" href="markrust://app/page.css" />
+    <link rel="stylesheet" href="markrust://app/print.css" media="print" />
+    <script src="markrust://app/vendor/katex/katex.min.js"></script>
+    <script src="markrust://app/vendor/mermaid/mermaid.min.js"></script>
+    <script src="markrust://app/page.js"></script>
+  </head>
+  <body>
+    <main id="doc"></main>
+  </body>
+</html>

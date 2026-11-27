@@ -1,0 +1,54 @@
+/*
+ * PDF/print layout. Page size and margins are deliberately NOT set here: they
+ * come from the GtkPageSetup chosen in the export dialog, and an @page rule
+ * would override that choice.
+ */
+
+/* Always print light, whatever the app theme is. */
+:root,
+:root.dark {
+  --fg: #000000;
+  --bg: #ffffff;
+  --muted: #555555;
+  --border: #cccccc;
+  --code-bg: #f4f4f4;
+  --link: #1a5fb4;
+  --quote-bar: #bbbbbb;
+  color-scheme: light;
+}
+
+#doc {
+  max-width: none;
+  padding: 0;
+}
+
+html {
+  font-size: 11pt;
+}
+
+/* Long code lines wrap instead of being clipped at the page edge. */
+pre {
+  white-space: pre-wrap;
+  overflow: visible;
+}
+
+table,
+.katex-display {
+  display: table;
+  overflow: visible;
+}
+
+/* Keep visual units whole across page breaks. */
+pre,
+table,
+img,
+svg,
+.mermaid,
+.katex-display,
+blockquote {
+  break-inside: avoid;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  break-after: avoid;
+}
