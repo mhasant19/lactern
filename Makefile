@@ -81,6 +81,7 @@ check-pdf:
 	pdffonts samples/kitchen-sink.pdf | awk 'NR>2 && $$(NF-4)!="yes" {print "not embedded: " $$0; bad=1} END {exit bad}'
 	pdftotext samples/kitchen-sink.pdf - | grep -qF 'Decision' || (echo "mermaid label missing" && exit 1)
 	pdftotext samples/kitchen-sink.pdf - | grep -qF '漢字' || (echo "CJK text missing" && exit 1)
+	pdftotext samples/kitchen-sink.pdf - | grep -qF '∑' || (echo "math symbol missing" && exit 1)
 	pdfinfo samples/kitchen-sink.pdf | grep -q '595.* x 841\|595.* x 842' || (echo "page is not A4" && exit 1)
 	@echo "PDF checks passed"
 
