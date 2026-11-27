@@ -21,7 +21,7 @@ Files open rendered in view mode. A button or Ctrl+E switches to edit mode, whic
 | Settings | **`glib::KeyFile`** at `~/.config/markrust/settings.ini` | Holds the PDF defaults and "asked about default app". GSettings would need a compiled schema installed system-wide, which complicates the AppImage and manual install. |
 | UI definition | Plain Rust builders, no Blueprint | Only one window and one dialog, so this avoids an extra build tool. |
 
-**App ID:** `io.github.markrust.Markrust` (placeholder, change it before the first release because it ends up in file names and the desktop entry).
+**App ID:** `io.github.mhasant19.Markrust`.
 
 **Minimum target:** libadwaita ≥ 1.5 (`AdwDialog`, `AdwAlertDialog`) and WebKitGTK 6 ≥ 2.42. That means Ubuntu 24.04+, Debian 13+, and Fedora 40+.
 
@@ -74,10 +74,10 @@ web/                     embedded with include_bytes!
   vendor/katex/…         katex.min.js, katex.min.css, fonts/*.woff2
   vendor/mermaid.min.js
 data/
-  io.github.markrust.Markrust.desktop
-  io.github.markrust.Markrust.metainfo.xml
-  icons/hicolor/scalable/apps/io.github.markrust.Markrust.svg
-  icons/hicolor/symbolic/apps/io.github.markrust.Markrust-symbolic.svg
+  io.github.mhasant19.Markrust.desktop
+  io.github.mhasant19.Markrust.metainfo.xml
+  icons/hicolor/scalable/apps/io.github.mhasant19.Markrust.svg
+  icons/hicolor/symbolic/apps/io.github.mhasant19.Markrust-symbolic.svg
 samples/kitchen-sink.md  test document for every feature
 Makefile
 ```
@@ -130,7 +130,7 @@ These checks become a `make check-pdf` target.
 - **Default app:** packages can't safely force a per-user default, and Debian/Fedora policy forbids editing user `mimeapps.list` from maintainer scripts. So:
   1. **First launch:** if `gio::AppInfo::default_for_type("text/markdown")` isn't markrust, show the `AdwBanner`. "Make Default" calls `app_info.set_as_default_for_type("text/markdown")` and `"text/x-markdown"`. The banner is dismissable, and the choice is remembered in `settings.ini`.
   2. **deb/rpm:** the post-install script only runs `update-desktop-database`. The packages don't set a system-wide default, because the system `mimeapps.list` is shared and a package can't own it. The per-user banner sets the actual default.
-  3. **`make install`** also runs `xdg-mime default io.github.markrust.Markrust.desktop text/markdown text/x-markdown` for the installing user.
+  3. **`make install`** also runs `xdg-mime default io.github.mhasant19.Markrust.desktop text/markdown text/x-markdown` for the installing user.
   4. The **AppImage** has no install step. The banner covers it, but the default only sticks if the AppImage is integrated (for example by Gear Lever) so a `.desktop` file exists. The README says so.
 
 ---
@@ -176,5 +176,4 @@ Tabs or multiple documents in one window (each file opens its own window instead
 
 ## 10. Remaining open questions
 
-1. App ID: use `io.github.<your-github-user>.Markrust`, or a domain you own?
-2. AppImage: if the spike fails, is "requires host WebKitGTK 6" acceptable, or should Flatpak be added?
+1. AppImage: if the spike fails, is "requires host WebKitGTK 6" acceptable, or should Flatpak be added?
