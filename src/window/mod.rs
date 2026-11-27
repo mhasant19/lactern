@@ -1,4 +1,4 @@
-//! A markrust document window.
+//! A lectern document window.
 //!
 //! Layout (libadwaita):
 //!
@@ -7,7 +7,7 @@
 //! └─ AdwToastOverlay
 //!    └─ AdwToolbarView
 //!       ├─ AdwHeaderBar   [Open] title [Save] [Edit] [Menu]
-//!       ├─ AdwBanner      "make markrust the default" (first launch only)
+//!       ├─ AdwBanner      "make lectern the default" (first launch only)
 //!       └─ GtkStack
 //!          ├─ "empty"     AdwStatusPage with an Open button
 //!          └─ "document"  GtkPaned: editor (edit mode only) | preview
@@ -37,7 +37,7 @@ use crate::preview::Preview;
 const RENDER_DEBOUNCE: Duration = Duration::from_millis(150);
 
 #[derive(Clone)]
-pub struct MarkrustWindow {
+pub struct LecternWindow {
     inner: Rc<Inner>,
 }
 
@@ -52,7 +52,7 @@ struct Inner {
     close_confirmed: Cell<bool>,
 }
 
-impl MarkrustWindow {
+impl LecternWindow {
     pub fn new(app: &adw::Application) -> Self {
         let editor = Editor::new();
 

@@ -2,7 +2,7 @@
  * Reading typography for the preview, following GNOME/Adwaita colours and
  * fonts so the WebView blends into the libadwaita window around it.
  * Colours are tokens on :root; html.dark (toggled from Rust via
- * markrust.setTheme) swaps them for Adwaita's dark palette.
+ * lectern.setTheme) swaps them for Adwaita's dark palette.
  */
 
 :root {

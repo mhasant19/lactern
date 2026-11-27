@@ -1,7 +1,7 @@
-# markrust: plan
+# lectern: plan
 
 > **Status (2026-11-27):** milestones 2–6 and the deb part of 7 are done; see [architecture.md](architecture.md) for what was built. Changes from this plan:
-> - The preview reports completion through the promise returned by `markrust.update` (`call_async_javascript_function`) instead of a script message handler.
+> - The preview reports completion through the promise returned by `lectern.update` (`call_async_javascript_function`) instead of a script message handler.
 > - There is no narrow-window breakpoint and no shortcuts window yet; the shortcuts are in tooltips and the README.
 > - The deb has no post-install script, because dpkg triggers already refresh the desktop and icon caches.
 > - Still open: rpm and AppImage packaging, and the AppImage spike.
@@ -22,12 +22,12 @@ Files open rendered in view mode. A button or Ctrl+E switches to edit mode, whic
 | Sanitising | **`ammonia`** on comrak output | `.md` files are untrusted input. Raw HTML must not be able to run scripts. |
 | Math | **KaTeX**, vendored JS/CSS/fonts embedded in the binary | Works offline. Local fonts mean no missing glyphs (tofu) in the PDF. |
 | Diagrams | **Mermaid**, vendored, `htmlLabels: false` | Labels become pure SVG `<text>` instead of `<foreignObject>`, which is the main cause of broken diagrams in PDFs. |
-| Asset/file serving | Custom URI scheme **`markrust://`** registered on the `WebContext` | `/_assets/*` is served from bytes compiled into the binary, and everything else is resolved relative to the open document's directory only. Relative images work and the rest of the filesystem stays out of reach. |
+| Asset/file serving | Custom URI scheme **`lectern://`** registered on the `WebContext` | `/_assets/*` is served from bytes compiled into the binary, and everything else is resolved relative to the open document's directory only. Relative images work and the rest of the filesystem stays out of reach. |
 | PDF export | **`webkit6::PrintOperation`** with `gtk::PrintSettings` (`output-file-format=pdf`, `output-uri`) and `gtk::PageSetup`, calling `print()` with no dialog | Vector PDF from the same engine that drew the screen, with embedded fonts and selectable text. |
-| Settings | **`glib::KeyFile`** at `~/.config/markrust/settings.ini` | Holds the PDF defaults and "asked about default app". GSettings would need a compiled schema installed system-wide, which complicates the AppImage and manual install. |
+| Settings | **`glib::KeyFile`** at `~/.config/lectern/settings.ini` | Holds the PDF defaults and "asked about default app". GSettings would need a compiled schema installed system-wide, which complicates the AppImage and manual install. |
 | UI definition | Plain Rust builders, no Blueprint | Only one window and one dialog, so this avoids an extra build tool. |
 
-**App ID:** `io.github.mhasant19.Markrust`.
+**App ID:** `io.github.mhasant19.Lectern`.
 
 **Minimum target:** libadwaita ≥ 1.5 (`AdwDialog`, `AdwAlertDialog`) and WebKitGTK 6 ≥ 2.42. That means Ubuntu 24.04+, Debian 13+, and Fedora 40+.
 
@@ -43,14 +43,14 @@ AdwApplicationWindow
       │    title: AdwWindowTitle (file name / directory)
       │    start: [Open]
       │    end:   [≡ menu: Export PDF…, Keyboard Shortcuts, About] [✎ Edit toggle]
-      ├─ AdwBanner  "Make markrust your default Markdown app?" [Make Default]
+      ├─ AdwBanner  "Make lectern your default Markdown app?" [Make Default]
       └─ GtkPaned (horizontal)
            start: GtkScrolledWindow → sourceview5::View   (hidden in view mode)
            end:   webkit6::WebView                         (always)
 ```
 
 - **View mode:** only the WebView is shown, at full width.
-- **Edit mode** (Ctrl+E or `document-edit-symbolic` toggle): the editor appears on the left and the live preview on the right, split 50/50. Edits re-render after a 150 ms debounce through `glib::timeout_add_local_once`. The new HTML is swapped in with `evaluate_javascript("markrust.update(<json>)")` rather than `load_html`, so the preview keeps its scroll position and doesn't flicker. The preview scroll follows the editor's top visible heading.
+- **Edit mode** (Ctrl+E or `document-edit-symbolic` toggle): the editor appears on the left and the live preview on the right, split 50/50. Edits re-render after a 150 ms debounce through `glib::timeout_add_local_once`. The new HTML is swapped in with `evaluate_javascript("lectern.update(<json>)")` rather than `load_html`, so the preview keeps its scroll position and doesn't flicker. The preview scroll follows the editor's top visible heading.
 - Below 700 px width (`AdwBreakpoint`), edit mode shows only the editor and gets a "Preview" toggle.
 - An unsaved-changes dot appears in the title. Closing a modified document shows an `AdwAlertDialog` with Save, Discard, and Cancel.
 - Dark mode: `adw::StyleManager::is_dark` → GtkSourceView scheme, a WebView `<html class="dark">` class, and the Mermaid theme. PDF output is always light.
@@ -68,22 +68,22 @@ src/
   main.rs                adw::Application, HANDLES_OPEN, actions, accels
   window.rs              widgets, mode toggle, open/save, close guard
   render.rs              comrak + ammonia → HTML fragment  (pure, unit-tested)
-  scheme.rs              markrust:// handler (embedded assets + doc-relative files)
+  scheme.rs              lectern:// handler (embedded assets + doc-relative files)
   pdf.rs                 export dialog + PrintOperation
   settings.rs            KeyFile load/save
   default_app.rs         check/set default handler for text/markdown
 web/                     embedded with include_bytes!
   page.html              shell: <meta charset=utf-8>, CSS, scripts, <main id=doc>
-  page.js                markrust.update(html): set DOM → KaTeX → mermaid.run() → fonts.ready → signal "ready"
+  page.js                lectern.update(html): set DOM → KaTeX → mermaid.run() → fonts.ready → signal "ready"
   page.css               reading typography (Adwaita Sans / Cantarell, Adwaita Mono), light/dark
   print.css              @media print rules
   vendor/katex/…         katex.min.js, katex.min.css, fonts/*.woff2
   vendor/mermaid.min.js
 data/
-  io.github.mhasant19.Markrust.desktop
-  io.github.mhasant19.Markrust.metainfo.xml
-  icons/hicolor/scalable/apps/io.github.mhasant19.Markrust.svg
-  icons/hicolor/symbolic/apps/io.github.mhasant19.Markrust-symbolic.svg
+  io.github.mhasant19.Lectern.desktop
+  io.github.mhasant19.Lectern.metainfo.xml
+  icons/hicolor/scalable/apps/io.github.mhasant19.Lectern.svg
+  icons/hicolor/symbolic/apps/io.github.mhasant19.Lectern-symbolic.svg
 samples/kitchen-sink.md  test document for every feature
 Makefile
 ```
@@ -94,11 +94,11 @@ Vendored JS is pinned and fetched by `make vendor`, which downloads exact versio
 
 ## 4. Rendering flow
 
-1. Files → Open With / double-click, `markrust file.md`, or Ctrl+O → `adw::Application::open` → read the file as UTF-8. Invalid UTF-8 is decoded lossily and a toast warns about it.
+1. Files → Open With / double-click, `lectern file.md`, or Ctrl+O → `adw::Application::open` → read the file as UTF-8. Invalid UTF-8 is decoded lossily and a toast warns about it.
 2. `render::to_html(&str) -> String`: comrak, then ammonia. The ammonia allowlist keeps the classes comrak uses for math and code languages and allows relative `img src`.
-3. The WebView loads `markrust://doc/_assets/page.html` once. The document's base path is set to `markrust://doc/`, which maps to the document's directory.
+3. The WebView loads `lectern://doc/_assets/page.html` once. The document's base path is set to `lectern://doc/`, which maps to the document's directory.
 4. `page.js`: set `innerHTML` → `katex.render` on each math node → `mermaid.run({ nodes })` → `await document.fonts.ready` → post `ready` through a `UserContentManager` script message handler.
-5. Navigation policy (`decide-policy`): links are never followed inside the WebView. `http(s)`/`mailto` links open with `gtk::UriLauncher`. Links to other `.md` files open in markrust. Anchor links scroll the page.
+5. Navigation policy (`decide-policy`): links are never followed inside the WebView. `http(s)`/`mailto` links open with `gtk::UriLauncher`. Links to other `.md` files open in lectern. Anchor links scroll the page.
 6. WebView hardening: JS is allowed only for the bundled scripts (strict CSP in `page.html`), there are no plugins, and `allow_file_access_from_file_urls` is off.
 
 ---
@@ -132,11 +132,11 @@ These checks become a `make check-pdf` target.
 
 ## 6. Default app and Open With
 
-- **Open With:** the `.desktop` file declares `MimeType=text/markdown;text/x-markdown;` and `Exec=markrust %U`, and the app sets `gio::ApplicationFlags::HANDLES_OPEN`. Every install method installs the `.desktop` file, so markrust is always listed under Open With.
+- **Open With:** the `.desktop` file declares `MimeType=text/markdown;text/x-markdown;` and `Exec=lectern %U`, and the app sets `gio::ApplicationFlags::HANDLES_OPEN`. Every install method installs the `.desktop` file, so lectern is always listed under Open With.
 - **Default app:** packages can't safely force a per-user default, and Debian/Fedora policy forbids editing user `mimeapps.list` from maintainer scripts. So:
-  1. **First launch:** if `gio::AppInfo::default_for_type("text/markdown")` isn't markrust, show the `AdwBanner`. "Make Default" calls `app_info.set_as_default_for_type("text/markdown")` and `"text/x-markdown"`. The banner is dismissable, and the choice is remembered in `settings.ini`.
+  1. **First launch:** if `gio::AppInfo::default_for_type("text/markdown")` isn't lectern, show the `AdwBanner`. "Make Default" calls `app_info.set_as_default_for_type("text/markdown")` and `"text/x-markdown"`. The banner is dismissable, and the choice is remembered in `settings.ini`.
   2. **deb/rpm:** the post-install script only runs `update-desktop-database`. The packages don't set a system-wide default, because the system `mimeapps.list` is shared and a package can't own it. The per-user banner sets the actual default.
-  3. **`make install`** also runs `xdg-mime default io.github.mhasant19.Markrust.desktop text/markdown text/x-markdown` for the installing user.
+  3. **`make install`** also runs `xdg-mime default io.github.mhasant19.Lectern.desktop text/markdown text/x-markdown` for the installing user.
   4. The **AppImage** has no install step. The banner covers it, but the default only sticks if the AppImage is integrated (for example by Gear Lever) so a `.desktop` file exists. The README says so.
 
 ---
@@ -171,7 +171,7 @@ Each milestone ends with something runnable.
 3. **Math + Mermaid + theming:** vendored KaTeX/Mermaid, dark mode sync, the `kitchen-sink.md` sample (tables, task lists, code, inline/display math, flowchart/sequence/gantt, CJK, emoji, relative image).
 4. **Edit mode:** GtkSourceView, GtkPaned side-by-side live preview, Ctrl+E, atomic save (temp file + rename in the same directory), unsaved guard, breakpoint.
 5. **PDF export:** dialog with page size, orientation, and margins, plus `PrintOperation` and `settings.ini`. *Check:* `make check-pdf`, and repeat with Letter/landscape.
-6. **Default app:** `.desktop`, metainfo, icons, banner, `xdg-mime` in `make install`. *Check:* on a fresh user, double-clicking `.md` in Files opens markrust after "Make Default", and markrust appears under Open With before that.
+6. **Default app:** `.desktop`, metainfo, icons, banner, `xdg-mime` in `make install`. *Check:* on a fresh user, double-clicking `.md` in Files opens lectern after "Make Default", and lectern appears under Open With before that.
 7. **Packaging:** cargo-deb, cargo-generate-rpm, AppImage, Makefile. *Check:* install each package in a clean Ubuntu 24.04 / Fedora container or VM, open a `.md` file, and export a PDF.
 
 ---

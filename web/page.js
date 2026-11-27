@@ -1,4 +1,4 @@
-// Preview runtime. Rust calls the functions on `window.markrust` through
+// Preview runtime. Rust calls the functions on `window.lectern` through
 // webkit_web_view_call_async_javascript_function; this script typesets math
 // (KaTeX) and diagrams (Mermaid) inside the sanitized HTML. `update` returns a
 // promise that settles only once the page is fully laid out, and Rust awaits
@@ -98,5 +98,5 @@
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   });
 
-  window.markrust = { update, scrollToFraction };
+  window.lectern = { update, scrollToFraction };
 })();

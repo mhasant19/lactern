@@ -4,7 +4,7 @@
 use adw::prelude::*;
 use gtk::{gio, glib};
 
-use super::MarkrustWindow;
+use super::LecternWindow;
 use crate::default_app_service;
 use crate::export::{self, ExportRequest};
 use crate::settings::Settings;
@@ -34,17 +34,13 @@ const DOCUMENT_ACTIONS: [&str; 6] = [
     "zoom-reset",
 ];
 
-pub fn install(window: &MarkrustWindow) {
+pub fn install(window: &LecternWindow) {
     let gtk_window = &window.inner.widgets.window;
 
-    gtk_window.add_action(&simple(window, "open", MarkrustWindow::choose_file));
+    gtk_window.add_action(&simple(window, "open", LecternWindow::choose_file));
     gtk_window.add_action(&simple(window, "save", |w| w.report(w.save())));
-    gtk_window.add_action(&simple(window, "export-pdf", MarkrustWindow::choose_export));
-    gtk_window.add_action(&simple(
-        window,
-        "make-default",
-        MarkrustWindow::make_default,
-    ));
+    gtk_window.add_action(&simple(window, "export-pdf", LecternWindow::choose_export));
+    gtk_window.add_action(&simple(window, "make-default", LecternWindow::make_default));
     gtk_window.add_action(&simple(window, "zoom-in", |w| w.inner.preview.zoom(1)));
     gtk_window.add_action(&simple(window, "zoom-out", |w| w.inner.preview.zoom(-1)));
     gtk_window.add_action(&simple(window, "zoom-reset", |w| w.inner.preview.zoom(0)));
@@ -61,7 +57,7 @@ pub fn install(window: &MarkrustWindow) {
 }
 
 /// Enables document actions only once a document is loaded.
-pub fn update_enabled(window: &MarkrustWindow) {
+pub fn update_enabled(window: &LecternWindow) {
     let has_document = !window.is_empty();
     for name in DOCUMENT_ACTIONS {
         let action = window.inner.widgets.window.lookup_action(name);
@@ -71,7 +67,7 @@ pub fn update_enabled(window: &MarkrustWindow) {
     }
 }
 
-impl MarkrustWindow {
+impl LecternWindow {
     fn choose_file(&self) {
         let filter = gtk::FileFilter::new();
         filter.set_name(Some("Markdown"));
@@ -179,16 +175,16 @@ impl MarkrustWindow {
 
         if succeeded {
             self.inner.widgets.banner.set_revealed(false);
-            self.toast("Markrust now opens Markdown files");
+            self.toast("Lectern now opens Markdown files");
         }
     }
 }
 
 /// A stateless `win.<name>` action calling `f` on this window.
 fn simple(
-    window: &MarkrustWindow,
+    window: &LecternWindow,
     name: &str,
-    f: impl Fn(&MarkrustWindow) + 'static,
+    f: impl Fn(&LecternWindow) + 'static,
 ) -> gio::SimpleAction {
     let action = gio::SimpleAction::new(name, None);
     let handler = window.weak_handler(f);
@@ -197,7 +193,7 @@ fn simple(
 }
 
 /// Boolean state drives the header toggle button and Ctrl+E alike.
-fn edit_mode_action(window: &MarkrustWindow) -> gio::SimpleAction {
+fn edit_mode_action(window: &LecternWindow) -> gio::SimpleAction {
     let action = gio::SimpleAction::new_stateful("edit-mode", None, &false.to_variant());
     let weak = std::rc::Rc::downgrade(&window.inner);
 
@@ -205,19 +201,19 @@ fn edit_mode_action(window: &MarkrustWindow) -> gio::SimpleAction {
         let Some(inner) = weak.upgrade() else { return };
         let editing = value.and_then(bool::from_variant).unwrap_or(false);
         action.set_state(&editing.to_variant());
-        MarkrustWindow { inner }.set_edit_mode(editing);
+        LecternWindow { inner }.set_edit_mode(editing);
     });
     action
 }
 
 /// Asks before closing a window with unsaved edits.
-fn connect_close_guard(window: &MarkrustWindow) {
+fn connect_close_guard(window: &LecternWindow) {
     let weak = std::rc::Rc::downgrade(&window.inner);
     window.inner.widgets.window.connect_close_request(move |_| {
         let Some(inner) = weak.upgrade() else {
             return glib::Propagation::Proceed;
         };
-        let window = MarkrustWindow { inner };
+        let window = LecternWindow { inner };
 
         if window.inner.close_confirmed.get() || !window.inner.editor.is_modified() {
             return glib::Propagation::Proceed;
@@ -227,7 +223,7 @@ fn connect_close_guard(window: &MarkrustWindow) {
     });
 }
 
-fn confirm_discard(window: &MarkrustWindow) {
+fn confirm_discard(window: &LecternWindow) {
     let dialog = adw::AlertDialog::new(
         Some("Save Changes?"),
         Some("Unsaved changes will be lost if you close now."),
@@ -258,7 +254,7 @@ fn confirm_discard(window: &MarkrustWindow) {
 }
 
 /// Dropping a file on the window opens it.
-fn connect_file_drop(window: &MarkrustWindow) {
+fn connect_file_drop(window: &LecternWindow) {
     let target = gtk::DropTarget::new(gio::File::static_type(), gtk::gdk::DragAction::COPY);
     let weak = std::rc::Rc::downgrade(&window.inner);
 
@@ -269,15 +265,15 @@ fn connect_file_drop(window: &MarkrustWindow) {
         let Some(path) = value.get::<gio::File>().ok().and_then(|file| file.path()) else {
             return false;
         };
-        MarkrustWindow { inner }.open_here_or_new(&path);
+        LecternWindow { inner }.open_here_or_new(&path);
         true
     });
     window.inner.widgets.window.add_controller(target);
 }
 
 /// Shows the default-app banner on the first launch only, and only when
-/// markrust is installed but not yet the default.
-fn offer_default_app_once(window: &MarkrustWindow) {
+/// lectern is installed but not yet the default.
+fn offer_default_app_once(window: &LecternWindow) {
     let mut settings = Settings::load();
     if settings.default_app_prompt_shown || !default_app_service::can_become_default() {
         return;

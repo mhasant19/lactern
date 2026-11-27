@@ -1,7 +1,7 @@
 //! Embeds every file under `web/` into the binary.
 //!
 //! Generates `$OUT_DIR/web_assets.rs`, a sorted `&[(path, bytes)]` table that
-//! the `markrust://app/` scheme handler serves from. Embedding (instead of
+//! the `lectern://app/` scheme handler serves from. Embedding (instead of
 //! installing files under /usr/share) keeps the deb, the AppImage and a plain
 //! `cargo run` identical and means the preview can never load a mismatched
 //! asset version.

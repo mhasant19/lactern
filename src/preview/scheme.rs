@@ -1,8 +1,8 @@
-//! The `markrust://` URI scheme that feeds the preview WebView.
+//! The `lectern://` URI scheme that feeds the preview WebView.
 //!
-//! - `markrust://app/<path>` serves the page shell, scripts, styles and fonts
+//! - `lectern://app/<path>` serves the page shell, scripts, styles and fonts
 //!   compiled into the binary by `build.rs`.
-//! - `markrust://doc/<path>` serves files relative to the open document's
+//! - `lectern://doc/<path>` serves files relative to the open document's
 //!   directory, so `![](images/a.png)` works, while anything outside that
 //!   directory (`../`, absolute paths, symlinks leading out) is refused.
 //!
@@ -17,8 +17,8 @@ use anyhow::{Context, Result, anyhow, ensure};
 use gtk::{gio, glib};
 use webkit6::{URISchemeRequest, WebContext};
 
-pub const SCHEME: &str = "markrust";
-pub const PAGE_URI: &str = "markrust://app/page.html";
+pub const SCHEME: &str = "lectern";
+pub const PAGE_URI: &str = "lectern://app/page.html";
 
 /// Files under `web/`, keyed by their path relative to `web/` and sorted.
 static WEB_ASSETS: &[(&str, &[u8])] = include!(concat!(env!("OUT_DIR"), "/web_assets.rs"));
@@ -27,7 +27,7 @@ static WEB_ASSETS: &[(&str, &[u8])] = include!(concat!(env!("OUT_DIR"), "/web_as
 pub type DocumentDir = Rc<RefCell<Option<PathBuf>>>;
 
 /// Registers the scheme on `context`. Must be called once per context,
-/// before any WebView using it loads a `markrust://` URI.
+/// before any WebView using it loads a `lectern://` URI.
 pub fn register(context: &WebContext, document_dir: DocumentDir) {
     context.register_uri_scheme(SCHEME, move |request| {
         respond(request, &document_dir);
@@ -61,7 +61,7 @@ fn respond(request: &URISchemeRequest, document_dir: &DocumentDir) {
     }
 }
 
-/// Resolves a `markrust://` URI to its bytes and MIME type.
+/// Resolves a `lectern://` URI to its bytes and MIME type.
 fn load(uri: &str, document_dir: &DocumentDir) -> Result<(glib::Bytes, String)> {
     // GLib decodes percent-escapes in the parsed components.
     let parsed = glib::Uri::parse(uri, glib::UriFlags::NONE)?;

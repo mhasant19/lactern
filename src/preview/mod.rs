@@ -2,7 +2,7 @@
 //! sanitized HTML and runs the bundled KaTeX/Mermaid page.
 //!
 //! Rust owns the state (HTML, theme); the page is a pure function of it.
-//! Every change calls `markrust.update(html, dark)` in the page and counts the
+//! Every change calls `lectern.update(html, dark)` in the page and counts the
 //! request; the page's promise resolving marks it done. "Ready" therefore
 //! means *every* requested render has finished, which is what PDF export waits
 //! for.
@@ -72,7 +72,7 @@ impl Preview {
         &self.view
     }
 
-    /// Points `markrust://doc/` (and so relative links/images) at `dir`.
+    /// Points `lectern://doc/` (and so relative links/images) at `dir`.
     pub fn set_document_dir(&self, dir: Option<&Path>) {
         *self.state.document_dir.borrow_mut() = dir.map(Path::to_path_buf);
     }
@@ -108,7 +108,7 @@ impl Preview {
         }
         let args = glib::VariantDict::new(None);
         args.insert("fraction", fraction);
-        self.call("markrust.scrollToFraction(fraction)", &args.end(), |_| {});
+        self.call("lectern.scrollToFraction(fraction)", &args.end(), |_| {});
     }
 
     /// Changes zoom by `steps` (positive = larger); `0` resets to 100 %.
@@ -138,7 +138,7 @@ impl Preview {
 
         let preview = self.clone();
         self.call(
-            "return markrust.update(html, dark === 1)",
+            "return lectern.update(html, dark === 1)",
             &args.end(),
             move |_| {
                 preview.finish_render(generation);
@@ -195,7 +195,7 @@ impl Preview {
 
     /// The WebView never navigates away from the page shell. External links
     /// open in the user's browser, links to local Markdown files open in
-    /// markrust, everything else is ignored.
+    /// lectern, everything else is ignored.
     fn connect_navigation_policy(&self, open_markdown: impl Fn(PathBuf) + 'static) {
         let state = self.state.clone();
         self.view
@@ -230,7 +230,7 @@ fn handle_link(
     document_dir: &DocumentDir,
     open_markdown: &dyn Fn(PathBuf),
 ) {
-    if let Some(relative) = uri.strip_prefix("markrust://doc/") {
+    if let Some(relative) = uri.strip_prefix("lectern://doc/") {
         let Some(dir) = document_dir.borrow().clone() else {
             return;
         };

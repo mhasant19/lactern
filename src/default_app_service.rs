@@ -1,4 +1,4 @@
-//! Registering markrust as the user's default Markdown application.
+//! Registering lectern as the user's default Markdown application.
 //!
 //! Packages may not change a user's MIME defaults, so the app offers it
 //! itself (banner on first launch, menu item afterwards). The setting goes to
@@ -24,7 +24,7 @@ fn app_info() -> Option<gio::AppInfo> {
         .find(|info| info.id().is_some_and(|id| id == desktop_id))
 }
 
-/// True if markrust is installed but not the default handler for Markdown.
+/// True if lectern is installed but not the default handler for Markdown.
 pub fn can_become_default() -> bool {
     let Some(ours) = app_info() else { return false };
 
@@ -32,15 +32,15 @@ pub fn can_become_default() -> bool {
     current.is_none_or(|current| current.id() != ours.id())
 }
 
-/// Makes markrust the default for every Markdown MIME type.
+/// Makes lectern the default for every Markdown MIME type.
 pub fn make_default() -> Result<()> {
-    let info = app_info().context("markrust's desktop entry is not installed")?;
+    let info = app_info().context("lectern's desktop entry is not installed")?;
 
     for mime in MARKDOWN_TYPES {
         info.set_as_default_for_type(mime)
-            .with_context(|| format!("could not make markrust the default for {mime}"))?;
+            .with_context(|| format!("could not make lectern the default for {mime}"))?;
     }
 
-    log::info!("markrust is now the default application for {MARKDOWN_TYPES:?}");
+    log::info!("lectern is now the default application for {MARKDOWN_TYPES:?}");
     Ok(())
 }

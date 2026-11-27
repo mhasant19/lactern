@@ -1,8 +1,8 @@
-# Developer and packaging entry points for markrust.
+# Developer and packaging entry points for lectern.
 # Every target is a thin wrapper around cargo or standard install tools so the
 # same commands work locally, in CI and for distro packagers (DESTDIR/PREFIX).
 
-APP_ID      = io.github.mhasant19.Markrust
+APP_ID      = io.github.mhasant19.Lectern
 PREFIX     ?= /usr/local
 BINDIR      = $(DESTDIR)$(PREFIX)/bin
 DATADIR     = $(DESTDIR)$(PREFIX)/share
@@ -32,10 +32,10 @@ fmt:
 deb:
 	cargo deb --locked
 
-# Manual install. Also makes markrust the installing user's default Markdown
+# Manual install. Also makes lectern the installing user's default Markdown
 # app (skipped when DESTDIR is set, i.e. when building a distro package).
 install: build
-	install -Dm755 target/release/markrust $(BINDIR)/markrust
+	install -Dm755 target/release/lectern $(BINDIR)/lectern
 	install -Dm644 data/$(APP_ID).desktop $(DATADIR)/applications/$(APP_ID).desktop
 	install -Dm644 data/$(APP_ID).metainfo.xml $(DATADIR)/metainfo/$(APP_ID).metainfo.xml
 	install -Dm644 data/icons/hicolor/scalable/apps/$(APP_ID).svg $(DATADIR)/icons/hicolor/scalable/apps/$(APP_ID).svg
@@ -47,7 +47,7 @@ install: build
 	fi
 
 uninstall:
-	rm -f $(BINDIR)/markrust
+	rm -f $(BINDIR)/lectern
 	rm -f $(DATADIR)/applications/$(APP_ID).desktop
 	rm -f $(DATADIR)/metainfo/$(APP_ID).metainfo.xml
 	rm -f $(DATADIR)/icons/hicolor/scalable/apps/$(APP_ID).svg

@@ -306,7 +306,7 @@ Project configuration
 ============================================================ -->
 
 <project_configuration>
-<name>markrust</name>
+<name>lectern</name>
 <architectures>cqrs, modular</architectures>
 </project_configuration>
 

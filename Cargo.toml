@@ -1,11 +1,11 @@
 [package]
-name = "markrust"
+name = "lectern"
 version = "0.1.0"
 edition = "2024"
 description = "GNOME Markdown viewer and editor with math, Mermaid diagrams and PDF export"
 license = "GPL-3.0-or-later"
 authors = ["mhasant19"]
-homepage = "https://github.com/mhasant19/markrust"
+homepage = "https://github.com/mhasant19/lectern"
 readme = "README.md"
 
 [dependencies]
@@ -31,13 +31,13 @@ section = "text"
 priority = "optional"
 depends = "$auto"
 extended-description = """\
-Markrust opens Markdown files rendered and ready to read, with a \
+Lectern opens Markdown files rendered and ready to read, with a \
 side-by-side editor and live preview, KaTeX math, Mermaid diagrams and \
 PDF export with a choice of page size."""
 assets = [
-    ["target/release/markrust", "usr/bin/", "755"],
-    ["data/io.github.mhasant19.Markrust.desktop", "usr/share/applications/", "644"],
-    ["data/io.github.mhasant19.Markrust.metainfo.xml", "usr/share/metainfo/", "644"],
-    ["data/icons/hicolor/scalable/apps/io.github.mhasant19.Markrust.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
-    ["data/icons/hicolor/symbolic/apps/io.github.mhasant19.Markrust-symbolic.svg", "usr/share/icons/hicolor/symbolic/apps/", "644"],
+    ["target/release/lectern", "usr/bin/", "755"],
+    ["data/io.github.mhasant19.Lectern.desktop", "usr/share/applications/", "644"],
+    ["data/io.github.mhasant19.Lectern.metainfo.xml", "usr/share/metainfo/", "644"],
+    ["data/icons/hicolor/scalable/apps/io.github.mhasant19.Lectern.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["data/icons/hicolor/symbolic/apps/io.github.mhasant19.Lectern-symbolic.svg", "usr/share/icons/hicolor/symbolic/apps/", "644"],
 ]

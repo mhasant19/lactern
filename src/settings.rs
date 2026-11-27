@@ -1,4 +1,4 @@
-//! User preferences persisted in `~/.config/markrust/settings.ini`.
+//! User preferences persisted in `~/.config/lectern/settings.ini`.
 //!
 //! A GKeyFile is used instead of GSettings because GSettings needs a compiled
 //! schema installed system-wide, which a plain `cargo run` or an AppImage
@@ -18,7 +18,7 @@ const APP_GROUP: &str = "app";
 pub struct Settings {
     /// Defaults pre-selected in the PDF export dialog.
     pub pdf: PdfOptions,
-    /// Whether the "make markrust the default Markdown app" banner has been
+    /// Whether the "make lectern the default Markdown app" banner has been
     /// shown once; it is not shown again so the user is never nagged.
     pub default_app_prompt_shown: bool,
 }
@@ -76,7 +76,5 @@ impl Settings {
 }
 
 fn path() -> PathBuf {
-    glib::user_config_dir()
-        .join("markrust")
-        .join("settings.ini")
+    glib::user_config_dir().join("lectern").join("settings.ini")
 }

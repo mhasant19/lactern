@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=Markrust
+Name=Lectern
 GenericName=Markdown Viewer
 Comment=View, edit and export Markdown documents
-Exec=markrust %U
-Icon=io.github.mhasant19.Markrust
+Exec=lectern %U
+Icon=io.github.mhasant19.Lectern
 Terminal=false
 StartupNotify=true
 Categories=GNOME;GTK;Utility;TextEditor;Viewer;

@@ -20,10 +20,10 @@ pub struct Widgets {
 
 impl Widgets {
     pub fn build(app: &adw::Application, editor: &Editor, preview: &Preview) -> Self {
-        let title = adw::WindowTitle::new("Markrust", "");
+        let title = adw::WindowTitle::new("Lectern", "");
 
         let banner = adw::Banner::builder()
-            .title("Markrust is not your default app for Markdown files")
+            .title("Lectern is not your default app for Markdown files")
             .button_label("Make Default")
             .action_name("win.make-default")
             .build();
@@ -51,7 +51,7 @@ impl Widgets {
         toasts.set_child(Some(&content));
         let window = adw::ApplicationWindow::builder()
             .application(app)
-            .title("Markrust")
+            .title("Lectern")
             .icon_name(APP_ID)
             .default_width(1000)
             .default_height(760)
@@ -107,7 +107,7 @@ fn main_menu() -> gio::Menu {
 
     let app = gio::Menu::new();
     app.append(Some("Make Default Markdown App"), Some("win.make-default"));
-    app.append(Some("About Markrust"), Some("app.about"));
+    app.append(Some("About Lectern"), Some("app.about"));
 
     let menu = gio::Menu::new();
     menu.append_section(None, &document);

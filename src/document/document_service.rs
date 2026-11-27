@@ -59,7 +59,7 @@ mod tests {
 
     #[test]
     fn save_then_load_round_trips_unicode() {
-        let path = std::env::temp_dir().join(format!("markrust-test-{}.md", std::process::id()));
+        let path = std::env::temp_dir().join(format!("lectern-test-{}.md", std::process::id()));
         let text = "# Título\n\n漢字 🎉 $\\alpha$\n";
 
         save(&path, text).unwrap();
@@ -72,7 +72,7 @@ mod tests {
 
     #[test]
     fn load_flags_invalid_utf8_instead_of_failing() {
-        let path = std::env::temp_dir().join(format!("markrust-latin1-{}.md", std::process::id()));
+        let path = std::env::temp_dir().join(format!("lectern-latin1-{}.md", std::process::id()));
         std::fs::write(&path, b"caf\xe9").unwrap();
 
         let loaded = load(&path).unwrap();

@@ -1,4 +1,4 @@
-# Markrust
+# Lectern
 
 A GNOME Markdown viewer and editor written in Rust with GTK 4, libadwaita and WebKitGTK 6.
 
@@ -14,15 +14,15 @@ A GNOME Markdown viewer and editor written in Rust with GTK 4, libadwaita and We
 
 ```sh
 make deb
-sudo apt install ./target/debian/markrust_*_amd64.deb
+sudo apt install ./target/debian/lectern_*_amd64.deb
 ```
 
-On first launch Markrust offers to become the default Markdown app. You can also do this later from the main menu.
+On first launch Lectern offers to become the default Markdown app. You can also do this later from the main menu.
 
 ### Manual build
 
 ```sh
-make install                 # installs to /usr/local and makes Markrust the default for Markdown
+make install                 # installs to /usr/local and makes Lectern the default for Markdown
 make install PREFIX=~/.local # per-user install
 make uninstall
 ```
@@ -45,8 +45,8 @@ cargo install cargo-deb
 ## Usage
 
 ```sh
-markrust notes.md                         # open in a window
-markrust --export-pdf notes.pdf notes.md  # export with the saved PDF defaults and exit
+lectern notes.md                         # open in a window
+lectern --export-pdf notes.pdf notes.md  # export with the saved PDF defaults and exit
 ```
 
 | Shortcut | Action |
@@ -58,7 +58,7 @@ markrust --export-pdf notes.pdf notes.md  # export with the saved PDF defaults a
 | Ctrl+plus / Ctrl+minus / Ctrl+0 | Zoom preview |
 | Ctrl+W / Ctrl+Q | Close window / Quit |
 
-Settings are stored in `~/.config/markrust/settings.ini`. Set `RUST_LOG=debug` for verbose logs.
+Settings are stored in `~/.config/lectern/settings.ini`. Set `RUST_LOG=debug` for verbose logs.
 
 ## Development
 

@@ -1,6 +1,6 @@
 //! Markdown to safe HTML conversion.
 //!
-//! Documents opened in markrust are untrusted input: a `.md` file downloaded
+//! Documents opened in lectern are untrusted input: a `.md` file downloaded
 //! from anywhere may embed raw HTML. The preview runs JavaScript (KaTeX and
 //! Mermaid), so any script smuggled into the document would run with the same
 //! privileges. This module therefore always pipes comrak's output through

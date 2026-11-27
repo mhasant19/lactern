@@ -1,6 +1,6 @@
 # Architecture
 
-Markrust is a native GNOME application. Rust and GTK own the window, the editor and all state. A WebKitGTK view displays the rendered document. Markdown is parsed in Rust, and the web view only does what needs a browser engine: typesetting math, drawing diagrams and printing.
+Lectern is a native GNOME application. Rust and GTK own the window, the editor and all state. A WebKitGTK view displays the rendered document. Markdown is parsed in Rust, and the web view only does what needs a browser engine: typesetting math, drawing diagrams and printing.
 
 ## Components
 
@@ -14,7 +14,7 @@ flowchart LR
     Window --> Export[PDF export]
     Editor -- text --> Markdown[Markdown renderer]
     Markdown -- sanitized HTML --> Preview
-    Preview -- assets and images --> Scheme[markrust scheme handler]
+    Preview -- assets and images --> Scheme[lectern scheme handler]
     Export -- prints --> Preview
     Window --> DefaultApp[Default app service]
     Export --> Settings[Settings file]
@@ -27,7 +27,7 @@ flowchart LR
 | Source editor | GtkSourceView buffer. It is the single source of truth for the document text and its modified flag. |
 | Markdown renderer | comrak (GitHub-flavoured Markdown, math, front matter), then ammonia. It has no GTK dependency and is unit-tested. |
 | Preview web view | Shows the HTML, counts render requests and reports when every render has finished. It also decides what happens to links. |
-| markrust scheme handler | Serves the embedded web assets, plus files from the open document's directory only |
+| lectern scheme handler | Serves the embedded web assets, plus files from the open document's directory only |
 | Document service | Lossy UTF-8 loading and atomic saving |
 | PDF export | Export dialog and WebKitGTK print-to-file |
 | Settings file | PDF defaults and whether the default-app banner has been shown |
@@ -50,9 +50,9 @@ sequenceDiagram
     Page-->>Window: update finished
 ```
 
-- The page shell, KaTeX, Mermaid and fonts are compiled into the binary and served from `markrust://app/`. The preview works offline, and every install method serves the same files.
-- The page base URL is `markrust://doc/`, which maps to the document's directory, so relative images work. The handler refuses any path that resolves outside that directory. The web view has no `file://` access.
-- Untrusted Markdown is protected in two ways. Ammonia removes scripts, event handlers and `javascript:` links. The page's Content Security Policy only allows scripts from `markrust://app/`.
+- The page shell, KaTeX, Mermaid and fonts are compiled into the binary and served from `lectern://app/`. The preview works offline, and every install method serves the same files.
+- The page base URL is `lectern://doc/`, which maps to the document's directory, so relative images work. The handler refuses any path that resolves outside that directory. The web view has no `file://` access.
+- Untrusted Markdown is protected in two ways. Ammonia removes scripts, event handlers and `javascript:` links. The page's Content Security Policy only allows scripts from `lectern://app/`.
 - The web view never navigates away from the page. Web and mail links open in the browser, links to local Markdown files open in a new window, and everything else is blocked.
 
 ## PDF export
@@ -67,7 +67,7 @@ The export waits until every requested render has finished. It then prints the w
 
 ## Default application
 
-Packages must not change a user's MIME defaults. Markrust therefore offers to become the default itself: a banner on the first launch, and a menu item after that. It writes the same per-user setting that Files writes. `make install` sets it directly for the installing user. The desktop entry declares the Markdown types, so every install method adds Markrust to "Open With".
+Packages must not change a user's MIME defaults. Lectern therefore offers to become the default itself: a banner on the first launch, and a menu item after that. It writes the same per-user setting that Files writes. `make install` sets it directly for the installing user. The desktop entry declares the Markdown types, so every install method adds Lectern to "Open With".
 
 ## Packaging
 

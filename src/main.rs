@@ -1,8 +1,8 @@
-//! markrust: a GNOME Markdown viewer and editor.
+//! Lectern: a GNOME Markdown viewer and editor.
 //!
 //! Module map (see docs/architecture.md):
 //! - `markdown`  Markdown → sanitized HTML (no GTK)
-//! - `preview`   WebKitGTK view and its `markrust://` scheme
+//! - `preview`   WebKitGTK view and its `lectern://` scheme
 //! - `editor`    GtkSourceView editor
 //! - `document`  reading/writing files
 //! - `export`    PDF export dialog and printing
@@ -19,7 +19,7 @@ mod settings;
 mod window;
 
 /// Application ID; also the desktop file, icon and D-Bus name.
-pub const APP_ID: &str = "io.github.mhasant19.Markrust";
+pub const APP_ID: &str = "io.github.mhasant19.Lectern";
 
 fn main() -> gtk::glib::ExitCode {
     init_logging();

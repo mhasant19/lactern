@@ -2,7 +2,7 @@
 title: Front matter is hidden
 ---
 
-# markrust kitchen sink
+# lectern kitchen sink
 
 Every feature the preview and PDF export must handle, in one file.
 
@@ -34,7 +34,7 @@ Unicode: café, naïve, Ελληνικά, Русский, العربية, 漢字
 
 ```rust
 fn main() {
-    println!("Hello, markrust!");
+    println!("Hello, lectern!");
 }
 ```
 
