@@ -1,43 +1,34 @@
-// Preview runtime. Rust calls the functions on `window.markrust`; this script
-// typesets math (KaTeX) and diagrams (Mermaid) inside the sanitized HTML and
-// reports back through the `ready` script message handler once the page is
-// fully laid out. PDF export waits for that message, which is what guarantees
-// diagrams and fonts are complete before printing.
+// Preview runtime. Rust calls the functions on `window.markrust` through
+// webkit_web_view_call_async_javascript_function; this script typesets math
+// (KaTeX) and diagrams (Mermaid) inside the sanitized HTML. `update` returns a
+// promise that settles only once the page is fully laid out, and Rust awaits
+// it before printing, which guarantees diagrams and fonts are complete in PDFs.
 "use strict";
 
 (() => {
   const root = () => document.getElementById("doc");
 
-  // Rendering is async (Mermaid, font loading). Each update gets a number and
-  // only the newest one may report "ready", so a slow render started before a
-  // later keystroke can never announce stale content.
+  // Rendering is async (Mermaid, font loading). Each update gets a number so a
+  // slow render that finishes after a newer one does not restore its scroll.
   let generation = 0;
-  let lastHtml = "";
   let dark = false;
 
-  // Replaces the document with `html` (already sanitized by Rust) and renders it.
-  async function update(html) {
-    lastHtml = html;
+  // Replaces the document with `html` (already sanitized by Rust) and renders
+  // it in the light or dark palette. The theme travels with every update
+  // because Mermaid bakes colours into its SVG, so a theme change is simply a
+  // re-render.
+  async function update(html, isDark) {
     const current = ++generation;
     const scrollY = window.scrollY;
 
+    dark = isDark;
+    document.documentElement.classList.toggle("dark", dark);
     root().innerHTML = html;
     typesetMath();
     await renderDiagrams();
     await document.fonts.ready;
 
-    if (current !== generation) return;
-    window.scrollTo(0, scrollY);
-    notifyReady(current);
-  }
-
-  // Switches light/dark styling. Mermaid bakes colours into its SVG, so the
-  // diagrams are re-rendered from the last HTML.
-  function setTheme(isDark) {
-    if (dark === isDark) return notifyReady(generation);
-    dark = isDark;
-    document.documentElement.classList.toggle("dark", dark);
-    update(lastHtml);
+    if (current === generation) window.scrollTo(0, scrollY);
   }
 
   // Keeps the preview roughly aligned with the editor while typing.
@@ -96,10 +87,6 @@
     return div;
   }
 
-  function notifyReady(current) {
-    window.webkit?.messageHandlers?.ready?.postMessage(current);
-  }
-
   // In-page anchors (#heading, footnotes) would otherwise resolve against
   // <base> and navigate away, so they scroll here instead. All other links
   // reach the Rust navigation policy.
@@ -111,5 +98,5 @@
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   });
 
-  window.markrust = { update, setTheme, scrollToFraction };
+  window.markrust = { update, scrollToFraction };
 })();

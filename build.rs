@@ -1,0 +1,46 @@
+//! Embeds every file under `web/` into the binary.
+//!
+//! Generates `$OUT_DIR/web_assets.rs`, a sorted `&[(path, bytes)]` table that
+//! the `markrust://app/` scheme handler serves from. Embedding (instead of
+//! installing files under /usr/share) keeps the deb, the AppImage and a plain
+//! `cargo run` identical and means the preview can never load a mismatched
+//! asset version.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+
+fn main() {
+    let web_dir = Path::new("web");
+    println!("cargo::rerun-if-changed=web");
+
+    let mut files = Vec::new();
+    collect_files(web_dir, &mut files);
+    files.sort();
+
+    let mut table = String::from("&[\n");
+    for file in &files {
+        let key = file.strip_prefix(web_dir).unwrap().to_string_lossy();
+        let absolute = fs::canonicalize(file).unwrap();
+        table.push_str(&format!(
+            "    ({key:?}, include_bytes!({:?}).as_slice()),\n",
+            absolute.to_string_lossy()
+        ));
+    }
+    table.push(']');
+
+    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("web_assets.rs");
+    fs::write(out, table).unwrap();
+}
+
+/// Recursively lists regular files, skipping the vendor checksum manifest.
+fn collect_files(dir: &Path, files: &mut Vec<PathBuf>) {
+    for entry in fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+
+        if path.is_dir() {
+            collect_files(&path, files);
+        } else if path.file_name().is_some_and(|name| name != "SHA256SUMS") {
+            files.push(path);
+        }
+    }
+}

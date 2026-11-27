@@ -86,6 +86,14 @@ code, pre, kbd {
   padding: 0.1em 0.35em;
 }
 
+/* $`x`$ math arrives as <code>; once KaTeX has rendered into it, it is a
+   formula, not a code span. */
+code[data-math-style] {
+  background: none;
+  padding: 0;
+  font: inherit;
+}
+
 pre {
   background: var(--code-bg);
   border-radius: var(--radius);
