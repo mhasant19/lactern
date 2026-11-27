@@ -1,9 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <!-- Page with a folded corner and the Markdown "M↓" mark, in GNOME palette colours. -->
-  <path d="M28 12h52l24 24v76a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#deddda"/>
-  <path d="M28 10h52l24 24v76a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#ffffff"/>
-  <path d="M80 10v18a6 6 0 0 0 6 6h18z" fill="#c0bfbc"/>
-  <rect x="30" y="54" width="68" height="44" rx="8" fill="#3584e4"/>
-  <path d="M40 88V64h7l7 9 7-9h7v24h-7V74l-7 9-7-9v14z" fill="#ffffff"/>
-  <path d="M80 64h7v12h6l-9.5 12L74 76h6z" fill="#ffffff"/>
+  <!--
+    Lectern app icon: a wooden reading stand holding a Markdown page.
+    Follows the GNOME app icon style: flat GNOME palette colours, a front
+    view with a darker lower band on each solid to suggest depth, and a
+    soft base shadow. Colours: browns #cdab8f #b5835a #986a44 #865e3c
+    #63452c, blue #3584e4 #1c71d8, greys #deddda #c0bfbc.
+  -->
+
+  <!-- floor shadow -->
+  <ellipse cx="64" cy="117" rx="38" ry="5" fill="#000000" opacity="0.12"/>
+
+  <!-- foot -->
+  <rect x="34" y="104" width="60" height="12" rx="6" fill="#63452c"/>
+  <rect x="34" y="102" width="60" height="10" rx="5" fill="#865e3c"/>
+
+  <!-- column -->
+  <rect x="56" y="70" width="16" height="36" fill="#865e3c"/>
+  <rect x="56" y="70" width="8" height="36" fill="#986a44"/>
+
+  <!-- sloped desk: thickness, then top surface -->
+  <path d="M14 70 L24 82 H104 L114 70 Z" fill="#63452c"/>
+  <path d="M22 26 H106 L114 70 H14 Z" fill="#b5835a" stroke="#986a44" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M24 28 H104 L105 33 H23 Z" fill="#cdab8f"/>
+
+  <!-- page: shadow, sheet, bottom edge -->
+  <path d="M32 16 H90 L100 26 V68 H32 Z" fill="#000000" opacity="0.10" transform="translate(2 2)"/>
+  <path d="M32 14 H90 L100 24 V66 H32 Z" fill="#ffffff"/>
+  <path d="M32 64 H100 V67 H32 Z" fill="#deddda"/>
+  <path d="M90 14 V22 a2 2 0 0 0 2 2 H100 Z" fill="#deddda"/>
+
+  <!-- Markdown mark -->
+  <rect x="40" y="22" width="44" height="24" rx="4" fill="#3584e4"/>
+  <path d="M46 41 V27 h4 l4 5 4 -5 h4 v14 h-4 v-8 l-4 5 -4 -5 v8 z" fill="#ffffff"/>
+  <path d="M70 27 h4 v7 h3.5 l-5.5 7 -5.5 -7 h3.5 z" fill="#ffffff"/>
+
+  <!-- text lines -->
+  <rect x="40" y="52" width="52" height="3" rx="1.5" fill="#c0bfbc"/>
+  <rect x="40" y="58" width="36" height="3" rx="1.5" fill="#c0bfbc"/>
 </svg>

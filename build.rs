@@ -1,4 +1,8 @@
-//! Embeds every file under `web/` into the binary.
+//! Embeds the app's assets into the binary:
+//!
+//! 1. The icons listed in `data/resources.gresource.xml`, compiled into a
+//!    GResource bundle, so the app icon shows even when running uninstalled.
+//! 2. Every file under `web/`, described below.
 //!
 //! Generates `$OUT_DIR/web_assets.rs`, a sorted `&[(path, bytes)]` table that
 //! the `lectern://app/` scheme handler serves from. Embedding (instead of
@@ -10,6 +14,12 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 fn main() {
+    glib_build_tools::compile_resources(
+        &["data"],
+        "data/resources.gresource.xml",
+        "lectern.gresource",
+    );
+
     let web_dir = Path::new("web");
     println!("cargo::rerun-if-changed=web");
 

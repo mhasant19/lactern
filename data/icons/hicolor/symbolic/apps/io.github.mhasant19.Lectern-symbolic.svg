@@ -1,3 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-  <path d="M2 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zm2 7h1.5V7.5L7 9.5l1.5-2V11H10V5H8.5L7 7 5.5 5H4zm7.5-6v3H10l2 2.5L14 8h-1.5V5z" fill="#222222" fill-rule="evenodd"/>
+  <!-- Symbolic Lectern: a page resting on a sloped desk, column and foot.
+       Drawn on the 16px pixel grid so it stays crisp; single colour so GTK
+       can recolour it for the theme. -->
+  <path d="M4 1h6l2 2v4H4zm2 3v1h4V4z" fill="#222222" fill-rule="evenodd"/>
+  <path d="M2 8h12l1 3H1z" fill="#222222"/>
+  <rect x="7" y="11" width="2" height="2" fill="#222222"/>
+  <rect x="4" y="13" width="8" height="2" rx="1" fill="#222222"/>
 </svg>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Resources compiled into the binary by build.rs.
+
+  GtkApplication adds <resource base path>/icons to the icon theme, so the
+  app icon is found even when Lectern runs uninstalled (cargo run) or from a
+  bundle without an installed hicolor theme entry. The installed copies in
+  /usr/share/icons are the same files.
+-->
+<gresources>
+  <gresource prefix="/io/github/mhasant19/Lectern/icons/scalable/apps">
+    <file alias="io.github.mhasant19.Lectern.svg">icons/hicolor/scalable/apps/io.github.mhasant19.Lectern.svg</file>
+  </gresource>
+  <gresource prefix="/io/github/mhasant19/Lectern/icons/symbolic/apps">
+    <file alias="io.github.mhasant19.Lectern-symbolic.svg">icons/hicolor/symbolic/apps/io.github.mhasant19.Lectern-symbolic.svg</file>
+  </gresource>
+</gresources>

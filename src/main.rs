@@ -23,6 +23,12 @@ pub const APP_ID: &str = "io.github.mhasant19.Lectern";
 
 fn main() -> gtk::glib::ExitCode {
     init_logging();
+
+    // Icons compiled in by build.rs; GtkApplication picks them up from the
+    // resource path derived from APP_ID.
+    gtk::gio::resources_register_include!("lectern.gresource")
+        .expect("embedded resources are valid");
+
     app::run()
 }
 
@@ -36,4 +42,33 @@ fn init_logging() {
         log::error!("panic: {info}");
         default_hook(info);
     }));
+}
+
+#[cfg(test)]
+mod tests {
+    use gtk::gio;
+
+    /// The icons compiled into the binary must be the current files in
+    /// data/, so every build (installed or not) shows the current logo.
+    #[test]
+    fn embeds_the_current_app_icons() {
+        gio::resources_register_include!("lectern.gresource").unwrap();
+
+        let icons = [
+            ("scalable", "io.github.mhasant19.Lectern.svg"),
+            ("symbolic", "io.github.mhasant19.Lectern-symbolic.svg"),
+        ];
+
+        for (size, name) in icons {
+            let resource = format!("/io/github/mhasant19/Lectern/icons/{size}/apps/{name}");
+            let embedded = gio::resources_lookup_data(&resource, gio::ResourceLookupFlags::NONE)
+                .unwrap_or_else(|_| panic!("{resource} is not embedded"));
+
+            let file = format!(
+                "{}/data/icons/hicolor/{size}/apps/{name}",
+                env!("CARGO_MANIFEST_DIR")
+            );
+            assert_eq!(embedded.as_ref(), std::fs::read(file).unwrap().as_slice());
+        }
+    }
 }
