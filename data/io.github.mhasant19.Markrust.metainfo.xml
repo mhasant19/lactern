@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.mhasant19.Markrust</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <name>Markrust</name>
+  <summary>View, edit and export Markdown documents</summary>
+  <description>
+    <p>
+      Markrust opens Markdown files rendered and ready to read. Switch to edit
+      mode for a side-by-side editor and live preview.
+    </p>
+    <ul>
+      <li>Math equations with KaTeX</li>
+      <li>Mermaid diagrams</li>
+      <li>PDF export with selectable text and a choice of page size</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/mhasant19/markrust</url>
+  <launchable type="desktop-id">io.github.mhasant19.Markrust.desktop</launchable>
+  <provides>
+    <mediatype>text/markdown</mediatype>
+    <mediatype>text/x-markdown</mediatype>
+  </provides>
+  <developer id="io.github.mhasant19">
+    <name>mhasant19</name>
+  </developer>
+  <content_rating type="oars-1.1" />
+</component>

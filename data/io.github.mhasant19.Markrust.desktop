@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Markrust
+GenericName=Markdown Viewer
+Comment=View, edit and export Markdown documents
+Exec=markrust %U
+Icon=io.github.mhasant19.Markrust
+Terminal=false
+StartupNotify=true
+Categories=GNOME;GTK;Utility;TextEditor;Viewer;
+Keywords=markdown;md;viewer;editor;mermaid;math;pdf;
+MimeType=text/markdown;text/x-markdown;
