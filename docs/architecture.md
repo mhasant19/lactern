@@ -53,7 +53,7 @@ sequenceDiagram
 - The page shell, KaTeX, Mermaid and fonts are compiled into the binary and served from `lectern://app/`. The preview works offline, and every install method serves the same files.
 - The page base URL is `lectern://doc/`, which maps to the document's directory, so relative images work. The handler refuses any path that resolves outside that directory. The web view has no `file://` access.
 - Untrusted Markdown is protected in two ways. Ammonia removes scripts, event handlers and `javascript:` links. The page's Content Security Policy only allows scripts from `lectern://app/`.
-- The web view never navigates away from the page. Web and mail links open in the browser, links to local Markdown files open in a new window, and everything else is blocked.
+- The web view never navigates away from the page. Web and mail links open in the browser, links to local Markdown files open in a new window, and links to a heading or footnote in the same document scroll the preview, whether activated by mouse, keyboard or a screen reader. Everything else is blocked.
 
 ## PDF export
 
