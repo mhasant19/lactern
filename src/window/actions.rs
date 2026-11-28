@@ -206,20 +206,31 @@ fn edit_mode_action(window: &LecternWindow) -> gio::SimpleAction {
     action
 }
 
-/// Asks before closing a window with unsaved edits.
+/// Asks before closing a window with unsaved edits, and owns the window's
+/// state for as long as the window is open.
+///
+/// Every other handler holds the state weakly (to avoid reference cycles), so
+/// something must hold it strongly or it is freed as soon as the window is
+/// created and every action silently stops working. That owner is this
+/// handler: it keeps a strong reference until the close actually proceeds,
+/// then releases it so the state can be freed.
 fn connect_close_guard(window: &LecternWindow) {
-    let weak = std::rc::Rc::downgrade(&window.inner);
+    let owner = std::cell::RefCell::new(Some(window.clone()));
+
     window.inner.widgets.window.connect_close_request(move |_| {
-        let Some(inner) = weak.upgrade() else {
+        let Some(window) = owner.borrow().clone() else {
             return glib::Propagation::Proceed;
         };
-        let window = LecternWindow { inner };
 
-        if window.inner.close_confirmed.get() || !window.inner.editor.is_modified() {
-            return glib::Propagation::Proceed;
+        let may_close = window.inner.close_confirmed.get() || !window.inner.editor.is_modified();
+        if !may_close {
+            confirm_discard(&window);
+            return glib::Propagation::Stop;
         }
-        confirm_discard(&window);
-        glib::Propagation::Stop
+
+        log::debug!("closing window, releasing its state");
+        owner.take();
+        glib::Propagation::Proceed
     });
 }
 
