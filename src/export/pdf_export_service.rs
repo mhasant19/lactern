@@ -12,6 +12,7 @@ use std::rc::Rc;
 use anyhow::{Result, anyhow};
 use gtk::glib;
 use webkit6::WebView;
+use webkit6::prelude::*;
 
 /// Receives the outcome of one export.
 type ExportCallback = Box<dyn FnOnce(Result<()>)>;
@@ -58,12 +59,18 @@ impl Paper {
     }
 }
 
+/// Allowed range for the body font size of exported PDFs, in points.
+pub const FONT_SIZE_RANGE_PT: (f64, f64) = (6.0, 24.0);
+
 /// Page layout for an export.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct PdfOptions {
     pub paper: Paper,
     pub landscape: bool,
     pub margin_mm: f64,
+    /// Body text size in points. Headings, code and math are sized relative
+    /// to it, so they scale with it; Mermaid diagrams keep their own size.
+    pub font_size_pt: f64,
 }
 
 impl Default for PdfOptions {
@@ -72,6 +79,7 @@ impl Default for PdfOptions {
             paper: Paper::A4,
             landscape: false,
             margin_mm: 18.0,
+            font_size_pt: 11.0,
         }
     }
 }
@@ -87,6 +95,34 @@ pub fn export(
 ) {
     log::info!("exporting PDF to {} with {options:?}", target.display());
 
+    // The size only affects print styles, so it is applied just before
+    // printing and does not change the on-screen preview.
+    let size = format!("{}pt", options.font_size_pt);
+    let args = glib::VariantDict::new(None);
+    args.insert("size", size.as_str());
+
+    let print_view = view.clone();
+    let target = target.to_path_buf();
+    view.call_async_javascript_function(
+        "document.documentElement.style.setProperty('--print-font-size', size)",
+        Some(&args.end()),
+        None,
+        None,
+        None::<&gtk::gio::Cancellable>,
+        move |result| match result {
+            Ok(_) => print(&print_view, options, &target, done),
+            Err(error) => done(Err(anyhow!("could not apply the PDF font size: {error}"))),
+        },
+    );
+}
+
+/// Runs the print operation once the print styles are in place.
+fn print(
+    view: &WebView,
+    options: PdfOptions,
+    target: &Path,
+    done: impl FnOnce(Result<()>) + 'static,
+) {
     let operation = webkit6::PrintOperation::new(view);
     operation.set_page_setup(&page_setup(options));
     operation.set_print_settings(&print_settings(target, options));

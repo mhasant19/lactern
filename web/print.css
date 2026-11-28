@@ -22,8 +22,10 @@
   padding: 0;
 }
 
+/* Base size for all text; headings, code and math use em/rem relative to
+   it. --print-font-size is set from the export dialog just before printing. */
 html {
-  font-size: 11pt;
+  font-size: var(--print-font-size, 11pt);
 }
 
 /* Long code lines wrap instead of being clipped at the page edge. */

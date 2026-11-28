@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use anyhow::{Context, Result};
 use gtk::glib;
 
-use crate::export::{Paper, PdfOptions};
+use crate::export::{FONT_SIZE_RANGE_PT, Paper, PdfOptions};
 
 const PDF_GROUP: &str = "pdf";
 const APP_GROUP: &str = "app";
@@ -47,6 +47,12 @@ impl Settings {
                 margin_mm: file
                     .double(PDF_GROUP, "margin_mm")
                     .unwrap_or(defaults.margin_mm),
+                // Clamped: a hand-edited file must not produce unreadable
+                // or absurdly large output.
+                font_size_pt: file
+                    .double(PDF_GROUP, "font_size_pt")
+                    .unwrap_or(defaults.font_size_pt)
+                    .clamp(FONT_SIZE_RANGE_PT.0, FONT_SIZE_RANGE_PT.1),
             },
             default_app_prompt_shown: file
                 .boolean(APP_GROUP, "default_app_prompt_shown")
@@ -59,6 +65,7 @@ impl Settings {
         file.set_string(PDF_GROUP, "paper", self.pdf.paper.gtk_name());
         file.set_boolean(PDF_GROUP, "landscape", self.pdf.landscape);
         file.set_double(PDF_GROUP, "margin_mm", self.pdf.margin_mm);
+        file.set_double(PDF_GROUP, "font_size_pt", self.pdf.font_size_pt);
         file.set_boolean(
             APP_GROUP,
             "default_app_prompt_shown",

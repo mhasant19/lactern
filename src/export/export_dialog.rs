@@ -1,12 +1,12 @@
-//! The "Export PDF" dialog: page size, orientation and margins, then a file
-//! chooser for the destination.
+//! The "Export PDF" dialog: page size, orientation, margins and font size,
+//! then a file chooser for the destination.
 
 use std::path::{Path, PathBuf};
 
 use adw::prelude::*;
 use gtk::gio;
 
-use super::{Paper, PdfOptions};
+use super::{FONT_SIZE_RANGE_PT, Paper, PdfOptions};
 
 /// What the user chose in the dialog.
 pub struct ExportRequest {
@@ -67,6 +67,7 @@ struct Form {
     paper: adw::ComboRow,
     landscape: adw::SwitchRow,
     margin: adw::SpinRow,
+    font_size: adw::SpinRow,
     remember: adw::SwitchRow,
 }
 
@@ -91,6 +92,14 @@ impl Form {
         let margin = adw::SpinRow::with_range(0.0, 50.0, 1.0);
         margin.set_title("Margins (mm)");
         margin.set_value(defaults.margin_mm);
+
+        let (min_pt, max_pt) = FONT_SIZE_RANGE_PT;
+        let font_size = adw::SpinRow::with_range(min_pt, max_pt, 0.5);
+        font_size.set_title("Font size (pt)");
+        font_size.set_subtitle("Body text; headings, code and math scale with it");
+        font_size.set_digits(1);
+        font_size.set_value(defaults.font_size_pt);
+
         let remember = adw::SwitchRow::builder()
             .title("Remember as default")
             .build();
@@ -100,6 +109,7 @@ impl Form {
             paper.upcast_ref::<gtk::Widget>(),
             landscape.upcast_ref(),
             margin.upcast_ref(),
+            font_size.upcast_ref(),
             remember.upcast_ref(),
         ] {
             group.add(row);
@@ -110,6 +120,7 @@ impl Form {
             paper,
             landscape,
             margin,
+            font_size,
             remember,
         }
     }
@@ -119,6 +130,7 @@ impl Form {
             paper: Paper::ALL[self.paper.selected() as usize],
             landscape: self.landscape.is_active(),
             margin_mm: self.margin.value(),
+            font_size_pt: self.font_size.value(),
         }
     }
 }

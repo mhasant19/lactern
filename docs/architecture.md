@@ -57,13 +57,13 @@ sequenceDiagram
 
 ## PDF export
 
-The export waits until every requested render has finished. It then prints the web view with WebKitGTK's print operation to GTK's "Print to File" backend, with no dialog. Paper size, orientation and margins come from a GTK page setup, and the print stylesheet sets no page size of its own. Three choices keep diagrams and equations intact:
+The export waits until every requested render has finished. It then prints the web view with WebKitGTK's print operation to GTK's "Print to File" backend, with no dialog. Paper size, orientation and margins come from a GTK page setup, and the print stylesheet sets no page size of its own. The chosen font size is set as the print stylesheet's base size just before printing; headings, code and math are sized relative to it, so they scale with it, while Mermaid diagrams keep their size and the on-screen preview is unaffected. Three choices keep diagrams and equations intact:
 
 - Mermaid runs with HTML labels turned off, so labels are SVG text rather than HTML embedded in SVG.
 - KaTeX fonts are embedded locally, and printing waits for fonts to finish loading.
 - Fonts fall back to Noto, including CJK and emoji, so every glyph is embedded.
 
-`make check-pdf` checks the result: every font is embedded, a diagram label, CJK text and a math symbol can be extracted, and the page is A4.
+`make check-pdf` checks the result: every font is embedded, a diagram label, CJK text and a math symbol can be extracted, the page is A4, and an 18 pt export takes more pages than the default.
 
 ## Default application
 

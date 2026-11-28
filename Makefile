@@ -75,14 +75,26 @@ vendor-verify:
 	cd $(VENDOR_DIR) && sha256sum --quiet -c SHA256SUMS
 
 # Export the kitchen-sink sample and prove fonts are embedded, text (math,
-# diagram labels, CJK) is extractable and the page size is A4.
+# diagram labels, CJK) is extractable, the page size is A4 and the font size
+# setting changes the output. Exports use their own settings folders under
+# target/check-pdf (cleared by `cargo clean`), so the user's saved PDF
+# defaults never affect the result.
+CHECK_DIR = target/check-pdf
+
 check-pdf:
-	cargo run --release -- --export-pdf samples/kitchen-sink.pdf samples/kitchen-sink.md
+	mkdir -p $(CHECK_DIR)/default/lectern $(CHECK_DIR)/large/lectern
+	printf '[pdf]\n' > $(CHECK_DIR)/default/lectern/settings.ini
+	printf '[pdf]\nfont_size_pt=18\n' > $(CHECK_DIR)/large/lectern/settings.ini
+	XDG_CONFIG_HOME=$(CURDIR)/$(CHECK_DIR)/default cargo run --release -- --export-pdf samples/kitchen-sink.pdf samples/kitchen-sink.md
 	pdffonts samples/kitchen-sink.pdf | awk 'NR>2 && $$(NF-4)!="yes" {print "not embedded: " $$0; bad=1} END {exit bad}'
 	pdftotext samples/kitchen-sink.pdf - | grep -qF 'Decision' || (echo "mermaid label missing" && exit 1)
 	pdftotext samples/kitchen-sink.pdf - | grep -qF '漢字' || (echo "CJK text missing" && exit 1)
 	pdftotext samples/kitchen-sink.pdf - | grep -qF '∑' || (echo "math symbol missing" && exit 1)
 	pdfinfo samples/kitchen-sink.pdf | grep -q '595.* x 841\|595.* x 842' || (echo "page is not A4" && exit 1)
+	XDG_CONFIG_HOME=$(CURDIR)/$(CHECK_DIR)/large cargo run --release -q -- --export-pdf $(CHECK_DIR)/large.pdf samples/kitchen-sink.md
+	normal=$$(pdfinfo samples/kitchen-sink.pdf | awk '/^Pages/ {print $$2}'); \
+	large=$$(pdfinfo $(CHECK_DIR)/large.pdf | awk '/^Pages/ {print $$2}'); \
+	test "$$large" -gt "$$normal" || (echo "font size had no effect ($$normal vs $$large pages)" && exit 1)
 	@echo "PDF checks passed"
 
 clean:

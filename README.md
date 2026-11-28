@@ -5,7 +5,7 @@ A GNOME Markdown viewer and editor written in Rust with GTK 4, libadwaita and We
 - Opens `.md` files rendered, in view mode.
 - **Ctrl+E** (or the pencil button) switches to edit mode: an editor and a live preview side by side.
 - Renders math with KaTeX (`$x$`, `$$…$$`, `` $`x`$ ``, ```` ```math ````) and Mermaid diagrams (```` ```mermaid ````).
-- Exports to PDF (**Ctrl+Shift+E**) with selectable text and embedded fonts. Page size defaults to A4; Letter, Legal, A3, A5, landscape and margins can be chosen per export or saved as the default.
+- Exports to PDF (**Ctrl+Shift+E**) with selectable text and embedded fonts. Page size defaults to A4; Letter, Legal, A3, A5, landscape, margins and font size (6–24 pt, default 11) can be chosen per export or saved as the default.
 - Can make itself the default app for Markdown files, and always appears in Files' "Open With".
 
 ## Install
