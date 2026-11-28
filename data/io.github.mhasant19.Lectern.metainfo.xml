@@ -15,8 +15,8 @@
       <li>PDF export with selectable text and a choice of page size, margins and font size</li>
     </ul>
   </description>
-  <url type="homepage">https://github.com/mhasant19/lactern</url>
-  <url type="bugtracker">https://github.com/mhasant19/lactern/issues</url>
+  <url type="homepage">https://github.com/mhasant19/lectern</url>
+  <url type="bugtracker">https://github.com/mhasant19/lectern/issues</url>
   <launchable type="desktop-id">io.github.mhasant19.Lectern.desktop</launchable>
   <provides>
     <mediatype>text/markdown</mediatype>

@@ -5,7 +5,7 @@ edition = "2024"
 description = "GNOME Markdown viewer and editor with math, Mermaid diagrams and PDF export"
 license = "GPL-3.0-or-later"
 authors = ["mhasant19"]
-repository = "https://github.com/mhasant19/lactern"
+repository = "https://github.com/mhasant19/lectern"
 readme = "README.md"
 
 [dependencies]

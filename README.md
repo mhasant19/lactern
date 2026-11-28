@@ -12,7 +12,7 @@ A GNOME Markdown viewer and editor written in Rust with GTK 4, libadwaita and We
 
 ### Debian / Ubuntu package
 
-Download `lectern_*_amd64.deb` from the [latest release](https://github.com/mhasant19/lactern/releases/latest), then:
+Download `lectern_*_amd64.deb` from the [latest release](https://github.com/mhasant19/lectern/releases/latest), then:
 
 ```sh
 sudo apt install ./lectern_*_amd64.deb
