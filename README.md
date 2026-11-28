@@ -12,10 +12,13 @@ A GNOME Markdown viewer and editor written in Rust with GTK 4, libadwaita and We
 
 ### Debian / Ubuntu package
 
+Download `lectern_*_amd64.deb` from the [latest release](https://github.com/mhasant19/lactern/releases/latest), then:
+
 ```sh
-make deb
-sudo apt install ./target/debian/lectern_*_amd64.deb
+sudo apt install ./lectern_*_amd64.deb
 ```
+
+Requires Ubuntu 24.04 or newer, or Debian 13 or newer. To build the package yourself, run `make deb`; it is written to `target/debian/`.
 
 On first launch Lectern offers to become the default Markdown app. You can also do this later from the main menu.
 

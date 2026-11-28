@@ -1,11 +1,11 @@
 [package]
 name = "lectern"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 description = "GNOME Markdown viewer and editor with math, Mermaid diagrams and PDF export"
 license = "GPL-3.0-or-later"
 authors = ["mhasant19"]
-homepage = "https://github.com/mhasant19/lectern"
+repository = "https://github.com/mhasant19/lactern"
 readme = "README.md"
 
 [dependencies]
