@@ -8,5 +8,5 @@ Icon=io.github.mhasant19.Lectern
 Terminal=false
 StartupNotify=true
 Categories=GNOME;GTK;Utility;TextEditor;Viewer;
-Keywords=lectern;lactern;markdown;md;viewer;reader;editor;mermaid;math;pdf;
+Keywords=lectern;markdown;md;viewer;reader;editor;mermaid;math;pdf;
 MimeType=text/markdown;text/x-markdown;
