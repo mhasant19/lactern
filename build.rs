@@ -30,10 +30,12 @@ fn main() {
     let mut table = String::from("&[\n");
     for file in &files {
         let key = file.strip_prefix(web_dir).unwrap().to_string_lossy();
-        let absolute = fs::canonicalize(file).unwrap();
+
+        // Resolved against CARGO_MANIFEST_DIR when the crate compiles, not
+        // written as an absolute path here: cargo does not rerun this script
+        // when the project folder moves, so a baked-in path would go stale.
         table.push_str(&format!(
-            "    ({key:?}, include_bytes!({:?}).as_slice()),\n",
-            absolute.to_string_lossy()
+            "    ({key:?}, include_bytes!(concat!(env!(\"CARGO_MANIFEST_DIR\"), \"/web/{key}\")).as_slice()),\n"
         ));
     }
     table.push(']');
