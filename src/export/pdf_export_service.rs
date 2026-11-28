@@ -102,8 +102,10 @@ pub fn export(
             done(Err(anyhow!("printing to {target_name} failed: {error}")));
         }
     });
+    let finished_target = target.display().to_string();
     operation.connect_finished(move |_| {
         if let Some(done) = done.take() {
+            log::info!("exported PDF to {finished_target}");
             done(Ok(()));
         }
     });

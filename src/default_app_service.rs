@@ -26,10 +26,16 @@ fn app_info() -> Option<gio::AppInfo> {
 
 /// True if lectern is installed but not the default handler for Markdown.
 pub fn can_become_default() -> bool {
-    let Some(ours) = app_info() else { return false };
+    let Some(ours) = app_info() else {
+        log::debug!("desktop entry not installed; cannot become the default");
+        return false;
+    };
 
     let current = gio::AppInfo::default_for_type(MARKDOWN_TYPES[0], false);
-    current.is_none_or(|current| current.id() != ours.id())
+    let current_id = current.as_ref().and_then(|info| info.id());
+    log::debug!("default Markdown app is {current_id:?}");
+
+    current_id != ours.id()
 }
 
 /// Makes lectern the default for every Markdown MIME type.
