@@ -230,6 +230,14 @@ fn handle_link(
     document_dir: &DocumentDir,
     open_markdown: &dyn Fn(PathBuf),
 ) {
+    // `#heading` and footnote links resolve against <base> to
+    // lectern://doc/#id. page.js scrolls for mouse clicks, but keyboard and
+    // screen-reader activation arrive here as a navigation instead.
+    if let Some(anchor) = uri.strip_prefix("lectern://doc/#") {
+        scroll_to_anchor(view, anchor);
+        return;
+    }
+
     if let Some(relative) = uri.strip_prefix("lectern://doc/") {
         let Some(dir) = document_dir.borrow().clone() else {
             return;
@@ -267,4 +275,25 @@ fn handle_link(
     } else {
         log::warn!("blocked navigation to {uri}");
     }
+}
+
+/// Scrolls the preview to the element with the (percent-encoded) id `anchor`.
+fn scroll_to_anchor(view: &WebView, anchor: &str) {
+    let id = glib::Uri::unescape_string(anchor, None::<&str>).unwrap_or_default();
+    log::debug!("scrolling preview to #{id}");
+
+    let args = glib::VariantDict::new(None);
+    args.insert("id", id.as_str());
+    view.call_async_javascript_function(
+        "document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })",
+        Some(&args.end()),
+        None,
+        None,
+        None::<&gtk::gio::Cancellable>,
+        |result| {
+            if let Err(error) = result {
+                log::error!("preview script failed: {error}");
+            }
+        },
+    );
 }
