@@ -98,22 +98,35 @@ fn header_bar(title: &adw::WindowTitle) -> adw::HeaderBar {
 
 fn main_menu() -> gio::Menu {
     let document = gio::Menu::new();
-    document.append(Some("Export PDF…"), Some("win.export-pdf"));
+    document.append_item(&menu_item("Export PDF…", "win.export-pdf"));
 
     let view = gio::Menu::new();
-    view.append(Some("Zoom In"), Some("win.zoom-in"));
-    view.append(Some("Zoom Out"), Some("win.zoom-out"));
-    view.append(Some("Reset Zoom"), Some("win.zoom-reset"));
+    view.append_item(&menu_item("Zoom In", "win.zoom-in"));
+    view.append_item(&menu_item("Zoom Out", "win.zoom-out"));
+    view.append_item(&menu_item("Reset Zoom", "win.zoom-reset"));
 
     let app = gio::Menu::new();
-    app.append(Some("Make Default Markdown App"), Some("win.make-default"));
-    app.append(Some("About Lectern"), Some("app.about"));
+    app.append_item(&menu_item("Make Default Markdown App", "win.make-default"));
+    app.append_item(&menu_item("About Lectern", "app.about"));
 
     let menu = gio::Menu::new();
     menu.append_section(None, &document);
     menu.append_section(None, &view);
     menu.append_section(None, &app);
     menu
+}
+
+/// A menu entry that also displays its keyboard shortcut. GTK did not show
+/// the zoom shortcuts when left to look them up itself, so the shortcut is
+/// attached explicitly from the same table that registers it.
+fn menu_item(label: &str, action: &str) -> gio::MenuItem {
+    let item = gio::MenuItem::new(Some(label), Some(action));
+
+    if let Some(accel) = super::actions::primary_accel(action) {
+        item.set_attribute_value("accel", Some(&accel.to_variant()));
+    }
+
+    item
 }
 
 /// Shown until a document is opened.

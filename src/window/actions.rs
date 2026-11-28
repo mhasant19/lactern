@@ -9,7 +9,8 @@ use crate::default_app_service;
 use crate::export::{self, ExportRequest};
 use crate::settings::Settings;
 
-/// Keyboard shortcuts for window actions.
+/// Keyboard shortcuts for window actions. The first entry of each list is
+/// the one shown in menus.
 const ACCELS: &[(&str, &[&str])] = &[
     ("win.open", &["<Control>o"]),
     ("win.save", &["<Control>s"]),
@@ -23,6 +24,12 @@ const ACCELS: &[(&str, &[&str])] = &[
     ("win.zoom-reset", &["<Control>0", "<Control>KP_0"]),
     ("window.close", &["<Control>w"]),
 ];
+
+/// The shortcut menus display for `action`, if it has one.
+pub fn primary_accel(action: &str) -> Option<&'static str> {
+    let (_, accels) = ACCELS.iter().find(|(name, _)| *name == action)?;
+    accels.first().copied()
+}
 
 /// Actions that need an open document.
 const DOCUMENT_ACTIONS: [&str; 6] = [
